@@ -1,0 +1,6 @@
+stages:
+  prepare:
+    cmd: python -m src.prepare
+    deps: [src/prepare.py, data/sample_tickets.csv]
+    params: [data]
+    outs: [data/prepared]

@@ -1,0 +1,27 @@
+schema: '2.0'
+stages:
+  prepare:
+    cmd: python -m src.prepare
+    deps:
+    - path: data/sample_tickets.csv
+      hash: md5
+      md5: e697ae329631cbd37a28446805cf4607
+      size: 47026
+    - path: src/prepare.py
+      hash: md5
+      md5: 2a5057f2cfb1cb17f81561a1a1cfa200
+      size: 1904
+    params:
+      params.yaml:
+        data:
+          source: sample
+          top_queues: 6
+          language: en
+          test_size: 0.2
+          seed: 42
+    outs:
+    - path: data/prepared
+      hash: md5
+      md5: a23ae1413927edac8bad895b83f2845f.dir
+      size: 47037
+      nfiles: 2
