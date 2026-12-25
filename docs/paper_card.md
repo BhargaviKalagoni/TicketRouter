@@ -99,3 +99,39 @@ The reproduction target was achieved.
 - Evaluate accuracy and macro-F1.
 - Compare against a baseline model.
 - Monitor model performance.
+
+## Day 3 - Ticket Classification Experiment
+
+### Experiment Objective
+
+Evaluate the effect of increasing training epochs
+from 5 to 10 while keeping other settings unchanged.
+
+### Results
+
+| Metric | 5 Epochs | 10 Epochs |
+|--------|----------|-----------|
+| Accuracy | 50.93% | 59.27% |
+| Macro F1 | 45.77% | 57.94% |
+| Latency (ms) | 0.14913 | 0.10774 |
+
+### Baseline Comparison
+
+- Baseline Accuracy: 55.93%
+- Baseline Macro F1: 49.79%
+- FastText Accuracy: 59.27%
+- FastText Macro F1: 57.94%
+
+### Decision
+
+Retain the 10-epoch configuration because it
+improved accuracy and macro F1 while reducing
+observed prediction latency.
+
+The model also outperformed the baseline.
+
+### Limitations
+
+Returns and Exchanges remains the weakest queue.
+Both experiments used the same test set, so an
+independent evaluation is needed to confirm performance.

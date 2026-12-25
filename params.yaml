@@ -10,7 +10,7 @@ features:
   buckets: 200000
 train:
   dim: 10
-  epochs: 5
+  epochs: 10
   lr: 0.5
   batch_size: 32
   seed: 42

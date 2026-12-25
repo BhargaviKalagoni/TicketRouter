@@ -70,14 +70,14 @@ stages:
           buckets: 200000
         train:
           dim: 10
-          epochs: 5
+          epochs: 10
           lr: 0.5
           batch_size: 32
           seed: 42
     outs:
     - path: models
       hash: md5
-      md5: 27c696136003d73fea6c85602f4f9dcb.dir
+      md5: a848c0b3f4d2c054917fd624ddf29cae.dir
       size: 16461575
       nfiles: 4
   evaluate:
@@ -90,7 +90,7 @@ stages:
       nfiles: 2
     - path: models
       hash: md5
-      md5: 27c696136003d73fea6c85602f4f9dcb.dir
+      md5: a848c0b3f4d2c054917fd624ddf29cae.dir
       size: 16461575
       nfiles: 4
     - path: src/evaluate.py
@@ -104,9 +104,9 @@ stages:
     outs:
     - path: metrics/eval.json
       hash: md5
-      md5: 5285c27132962921a23d01124c15effc
-      size: 129
+      md5: 3aafb3869475ad49dafe3e295bcab56f
+      size: 128
     - path: metrics/per_queue.txt
       hash: md5
-      md5: aa06315c596542b69689bb4a277d2d10
+      md5: 108506a309baf495a6022f33eb3621c7
       size: 632
