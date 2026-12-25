@@ -25,3 +25,58 @@ stages:
       md5: a23ae1413927edac8bad895b83f2845f.dir
       size: 47037
       nfiles: 2
+  baseline:
+    cmd: python -m src.baseline
+    deps:
+    - path: data/prepared
+      hash: md5
+      md5: a23ae1413927edac8bad895b83f2845f.dir
+      size: 47037
+      nfiles: 2
+    - path: src/baseline.py
+      hash: md5
+      md5: 10a5e0ad4226b2d4bfd011261eadd202
+      size: 1502
+    outs:
+    - path: metrics/baseline.json
+      hash: md5
+      md5: ad92cf6e566260575a69786342087f1e
+      size: 80
+  train:
+    cmd: python -m src.train
+    deps:
+    - path: data/prepared
+      hash: md5
+      md5: a23ae1413927edac8bad895b83f2845f.dir
+      size: 47037
+      nfiles: 2
+    - path: src/features.py
+      hash: md5
+      md5: 5956e8b76ac8aabd658fc0a60dccadc4
+      size: 1865
+    - path: src/model.py
+      hash: md5
+      md5: 1b817c2e1d045d133077b41e8f98011c
+      size: 848
+    - path: src/train.py
+      hash: md5
+      md5: c978124e27d91bc5ecea8d3de46bd154
+      size: 5151
+    params:
+      params.yaml:
+        features:
+          ngrams: 2
+          min_count: 2
+          buckets: 200000
+        train:
+          dim: 10
+          epochs: 5
+          lr: 0.5
+          batch_size: 32
+          seed: 42
+    outs:
+    - path: models
+      hash: md5
+      md5: 0125513e0d7a28bf61c327ef4e5ad8f7.dir
+      size: 16025801
+      nfiles: 4

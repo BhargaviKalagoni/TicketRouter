@@ -4,3 +4,15 @@ stages:
     deps: [src/prepare.py, data/sample_tickets.csv]
     params: [data]
     outs: [data/prepared]
+
+  baseline:
+    cmd: python -m src.baseline
+    deps: [src/baseline.py, data/prepared]
+    metrics:
+      - metrics/baseline.json: {cache: false}
+
+  train:
+    cmd: python -m src.train
+    deps: [src/train.py, src/model.py, src/features.py, data/prepared]
+    params: [features, train]
+    outs: [models]
