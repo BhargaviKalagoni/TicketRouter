@@ -104,9 +104,35 @@ stages:
     outs:
     - path: metrics/eval.json
       hash: md5
-      md5: 3aafb3869475ad49dafe3e295bcab56f
+      md5: 1996a2d9aee7f7df3e7bf8e5403ab067
       size: 128
     - path: metrics/per_queue.txt
       hash: md5
       md5: 108506a309baf495a6022f33eb3621c7
       size: 632
+  gate:
+    cmd: python -m src.gate
+    deps:
+    - path: metrics/baseline.json
+      hash: md5
+      md5: 60a0f2677c7e21f370cced088c01ef26
+      size: 109
+    - path: metrics/eval.json
+      hash: md5
+      md5: 1996a2d9aee7f7df3e7bf8e5403ab067
+      size: 128
+    - path: src/gate.py
+      hash: md5
+      md5: 3612b0f373f023115753b887fcf514ca
+      size: 1788
+    params:
+      params.yaml:
+        gate:
+          min_accuracy: 0.59
+          max_gap_to_baseline: 0.03
+          register: true
+    outs:
+    - path: metrics/gate.json
+      hash: md5
+      md5: 53343cf8db665e47df943b768ed2e134
+      size: 127
