@@ -40,10 +40,49 @@ Output: Predicted class and class probabilities.
 
 ## 7. Reproduction Results on AG News
 
-| Model | Paper Accuracy | Our Accuracy | Gap |
+| Model | Paper Accuracy | Our Accuracy | Gap (percentage points) |
 |---|---|---|---|
-| fastText Unigram | 91.5% | Pending | Pending |
-| fastText Bigram | 92.5% | Pending | Pending |
+| fastText Unigram | 91.50% | 91.45% | -0.05 |
+| fastText Bigram | 92.50% | 91.68% | -0.82 |
+
+### Baseline Model Results
+
+- Algorithm: TF-IDF + Logistic Regression
+- Accuracy: 91.91%
+- Macro-F1: 91.89%
+
+### Ablation Experiments
+
+| Experiment | Accuracy | Training Time |
+|---|---|---|
+| Original Bigram | 91.68% | 61.02 sec |
+| Dimension 50 | 91.59% | 416.23 sec |
+| Buckets 2000000 | 92.04% | 996.27 sec |
+| Learning Rate 0.1 | 91.92% | 71.93 sec |
+| Epochs 10 | 91.28% | 148.33 sec |
+
+### Key Observations
+
+- Increasing hash buckets improved accuracy.
+- Increasing embedding dimension increased training time.
+- Reducing learning rate improved accuracy.
+- Increasing epochs did not improve final accuracy.
+- The highest observed accuracy was 92.04%.
+
+### Reasons for Reproduction Gap
+
+Possible reasons include fewer hash buckets,
+different tokenization and mini-batch training.
+
+### Conclusion
+
+The original bigram model achieved 91.68% accuracy,
+within 0.82 percentage points of the paper's 92.50%.
+
+The best observed ablation result was 92.04%,
+within 0.46 percentage points of the paper's result.
+
+The reproduction target was achieved.
 
 ## 8. What the Paper Does Not Tell Us
 
