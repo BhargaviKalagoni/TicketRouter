@@ -14,7 +14,7 @@ stages:
     params:
       params.yaml:
         data:
-          source: ag_news
+          source: tickets
           top_queues: 6
           language: en
           test_size: 0.2
@@ -22,16 +22,16 @@ stages:
     outs:
     - path: data/prepared
       hash: md5
-      md5: ea1c990c8b2e86595acc4c8181995ce5.dir
-      size: 31481335
+      md5: 29c8509332d946c13f6434ab002a6c13.dir
+      size: 9275385
       nfiles: 2
   baseline:
     cmd: python -m src.baseline
     deps:
     - path: data/prepared
       hash: md5
-      md5: ea1c990c8b2e86595acc4c8181995ce5.dir
-      size: 31481335
+      md5: 29c8509332d946c13f6434ab002a6c13.dir
+      size: 9275385
       nfiles: 2
     - path: src/baseline.py
       hash: md5
@@ -40,15 +40,15 @@ stages:
     outs:
     - path: metrics/baseline.json
       hash: md5
-      md5: 2dd09e9d9cc35b1994ac949a72d7ec3f
-      size: 108
+      md5: 60a0f2677c7e21f370cced088c01ef26
+      size: 109
   train:
     cmd: python -m src.train
     deps:
     - path: data/prepared
       hash: md5
-      md5: ea1c990c8b2e86595acc4c8181995ce5.dir
-      size: 31481335
+      md5: 29c8509332d946c13f6434ab002a6c13.dir
+      size: 9275385
       nfiles: 2
     - path: src/features.py
       hash: md5
@@ -77,6 +77,36 @@ stages:
     outs:
     - path: models
       hash: md5
-      md5: 1a32b885698a11cd5ed9903b5eb6519c.dir
-      size: 20318310
+      md5: 27c696136003d73fea6c85602f4f9dcb.dir
+      size: 16461575
       nfiles: 4
+  evaluate:
+    cmd: python -m src.evaluate
+    deps:
+    - path: data/prepared
+      hash: md5
+      md5: 29c8509332d946c13f6434ab002a6c13.dir
+      size: 9275385
+      nfiles: 2
+    - path: models
+      hash: md5
+      md5: 27c696136003d73fea6c85602f4f9dcb.dir
+      size: 16461575
+      nfiles: 4
+    - path: src/evaluate.py
+      hash: md5
+      md5: f8ed944c9c05b65cb40d4234968ff69a
+      size: 1204
+    - path: src/predictor.py
+      hash: md5
+      md5: 154e9f7feaaf580b9b1037cd04c14ff8
+      size: 1490
+    outs:
+    - path: metrics/eval.json
+      hash: md5
+      md5: 5285c27132962921a23d01124c15effc
+      size: 129
+    - path: metrics/per_queue.txt
+      hash: md5
+      md5: aa06315c596542b69689bb4a277d2d10
+      size: 632
