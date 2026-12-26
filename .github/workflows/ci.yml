@@ -1,0 +1,80 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test-train-gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements.txt
+          pip install httpx
+
+      - name: Check code quality
+        run: ruff check src app monitoring tests deploy scripts
+
+      - name: Run unit tests
+        run: pytest -q tests/test_features_model.py
+
+      - name: Run DVC pipeline on sample data
+        run: |
+          python - <<'PY'
+          import yaml
+          from pathlib import Path
+
+          path = Path("params.yaml")
+          params = yaml.safe_load(path.read_text())
+          params["data"]["source"] = "sample"
+          path.write_text(
+              yaml.safe_dump(params, sort_keys=False)
+          )
+          PY
+
+          dvc repro --force
+
+      - name: Run API tests
+        run: pytest -q tests/test_api.py
+
+      - name: Show model metrics
+        run: dvc metrics show
+
+      - name: Build Docker image
+        run: docker build -t ticketrouter:ci .
+
+      - name: Smoke test the container
+        run: |
+          docker run -d -p 127.0.0.1:7860:7860 --name tr ticketrouter:ci
+
+          curl -fsS --retry 20 --retry-delay 2 \
+            --retry-all-errors http://127.0.0.1:7860/health
+
+          curl -fsS -X POST http://127.0.0.1:7860/predict \
+            -H 'Content-Type: application/json' \
+            -d '{"subject":"Refund","body":"I was charged twice"}'
+
+      - name: Show container logs on failure
+        if: failure()
+        run: docker logs tr || true
+
+      - name: GitHub Actions completed
+        run: echo "All CI checks passed successfully"

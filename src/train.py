@@ -1,8 +1,8 @@
 
 import json
+import math
 import random
 import time
-import math
 from pathlib import Path
 
 import mlflow
@@ -10,14 +10,12 @@ import numpy as np
 import pandas as pd
 import torch
 import yaml
-
 from torch import nn
 
 from src.features import Featurizer
+from src.mlflow_model import TicketRouterModel
 from src.model import FastText, collate
 from src.tracking import setup_mlflow
-from src.mlflow_model import TicketRouterModel
-
 
 MODEL_DIR = Path("models")
 

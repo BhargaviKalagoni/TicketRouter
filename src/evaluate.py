@@ -5,11 +5,7 @@ import time
 from pathlib import Path
 
 import pandas as pd
-from sklearn.metrics import (
-    accuracy_score,
-    classification_report,
-    f1_score
-)
+from sklearn.metrics import accuracy_score, classification_report, f1_score
 
 from src.predictor import Predictor
 

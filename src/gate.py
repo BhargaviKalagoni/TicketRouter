@@ -2,10 +2,11 @@
 
 import json
 import sys
+
 import mlflow
 import yaml
-
 from mlflow import MlflowClient
+
 from src.tracking import setup_mlflow
 
 MODEL_NAME = "ticket-router"
