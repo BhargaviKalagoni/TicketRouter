@@ -36,4 +36,6 @@ See the [brief](docs/brief.md), [paper comparison](docs/paper_card.md), [model c
 
 ## Local rollback verification
 
+To verify an actual MLflow alias change, use `python -m scripts.rehearse_registry` from the repository root after installing requirements.txt and restoring the approved model and prepared data. Each invocation creates a fresh SQLite registry under build. The [drill record](metrics/registry_drill.json) confirms that the original ID and prediction returned after a model change. See [demo notes](docs/demo_script.md) for a timed rehearsal.
+
 With the approved ticket model in models, both prepared CSVs in data/prepared and the project dependencies installed, run `python -m scripts.check_rollback`. This trains a temporary alternative and checks the existing accuracy gate. It then verifies the original, candidate and restored original through the API using a loopback port. Neither the original files nor the MLflow registry are overwritten. The [evidence](metrics/local_rollback.json) records 41 changed queue predictions, two distinct weight digests and a successful local restoration.

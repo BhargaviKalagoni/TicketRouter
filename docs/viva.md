@@ -52,9 +52,9 @@ Sample data tho code pani chesthundho test chestham. Real performance kosam tick
 
 ### 9. How do you roll back and how long does it take?
 
-Select an earlier approved version, redeploy it, verify health and try a ticket. The local rehearsal took about 3.72 to 4.22 seconds per server start on this laptop. See `metrics/rollback.json` for measured timings. Public deployment time was not measured.
+Select an earlier approved version, redeploy it, verify health and try a ticket. Our isolated MLflow rollback took 3.42 seconds including staging, seven predictions and shutdown. See `metrics/registry_drill.json`. Public deployment time was not measured.
 
-Paatha version select chesi malli start chestham. Health lo version, run ID, prediction check chestham. Mana rendu versions ki run ID okate.
+Paatha version select chesi malli start chestham. Health lo version, run ID, prediction check chestham. Original versions ki run ID okate. Separate local registry lo vere run ID ki switch chesi malli first ID restore chesam.
 
 ### 10. What if only confidence drifts?
 

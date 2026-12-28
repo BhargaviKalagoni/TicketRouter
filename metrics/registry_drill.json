@@ -1,0 +1,60 @@
+{
+  "scope": "Isolated SQLite MLflow registry and local FastAPI. No public request.",
+  "original_training_run": "5e39e7f8f25947f68006cef75a48dcb4",
+  "train_rows": 17026,
+  "test_rows": 4257,
+  "models": [
+    {
+      "version": 1,
+      "run": "509992b7a8704a94baa71eb8f9be9984",
+      "operation": "import-approved-export",
+      "weights_sha256": "46f19eb5454d2695e6b164e7d32569b0e2a554c0304372ceca65727a3e9da832",
+      "accuracy": 0.5926708949964764,
+      "macro_f1": 0.5793941372093853,
+      "passed": true
+    },
+    {
+      "version": 2,
+      "run": "898a1972363b463490ce917f0858b78a",
+      "operation": "fine-tune-classifier",
+      "weights_sha256": "fa442f00e00a02954d7e77fbd5962a188d6b443d03635d5f3ffacf390b091475",
+      "accuracy": 0.5914963589382194,
+      "macro_f1": 0.5779957630072187,
+      "passed": true
+    }
+  ],
+  "changed_predictions": 41,
+  "phases": [
+    {
+      "phase": "original",
+      "version": 1,
+      "run_id": "509992b7a8704a94baa71eb8f9be9984",
+      "health": 200,
+      "predict": 200,
+      "samples": 7,
+      "probe_queue": "Technical Support",
+      "seconds": 5.14
+    },
+    {
+      "phase": "trial",
+      "version": 2,
+      "run_id": "898a1972363b463490ce917f0858b78a",
+      "health": 200,
+      "predict": 200,
+      "samples": 7,
+      "probe_queue": "Product Support",
+      "seconds": 4.09
+    },
+    {
+      "phase": "rollback",
+      "version": 1,
+      "run_id": "509992b7a8704a94baa71eb8f9be9984",
+      "health": 200,
+      "predict": 200,
+      "samples": 7,
+      "probe_queue": "Technical Support",
+      "seconds": 3.42
+    }
+  ],
+  "restored": true
+}

@@ -16,13 +16,11 @@ For the local demo, restore the approved model export and follow the [README](..
 
 ## How to roll back
 
-1. Record the champion version and select an earlier approved model in MLflow.
-2. Restore that approved model locally and restart the local service.
-3. Check health, the served run ID and a prediction before resuming.
+1. Record the current run ID. In MLflow, point the `champion` alias to the previous version that passed the gate.
+2. Stage that alias again, restart the service with the restored files and check `/health` for the expected run ID and six queues.
+3. Send a known example to `/predict`. Verify its run ID and expected response. If either check fails, use manual routing and notify the maintainer.
 
-Record the previous and new run IDs, time, health response and test result. Matching IDs only show that the same run is served.
-
-The MLflow exercise switched v2 to v1 and restored v2. Both point to the same run. To test distinct weights locally, run `python -m scripts.check_rollback` with the original ticket model and both prepared CSV files. Check `metrics/local_rollback.json` for different classifier digests, two distinct run IDs and a successful restoration. The isolated exercise leaves MLflow unchanged.
+The original v1 and v2 share a run ID. For a safe local rehearsal, run `python -m scripts.rehearse_registry` from the project root with the saved model, both prepared CSVs and training dependencies. It creates a separate MLflow database under `build/`. The [local record](../metrics/registry_drill.json) shows a switch to the trial model and a return to the original weights. The probe changed from Technical Support to Product Support and back.
 
 ## How to check for drift (and how often)
 
