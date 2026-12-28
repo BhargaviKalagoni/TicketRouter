@@ -1,0 +1,58 @@
+"""Prepare the champion model and serving files."""
+
+import shutil
+from pathlib import Path
+
+SERVE_SRC = [
+    "__init__.py",
+    "features.py",
+    "predictor.py"
+]
+
+
+def stage(dest: Path, alias: str = "champion") -> Path:
+    import mlflow
+
+    from src.tracking import setup_mlflow
+
+    setup_mlflow()
+
+    local = Path(
+        mlflow.artifacts.download_artifacts(
+            artifact_uri=f"models:/ticket-router@{alias}"
+        )
+    )
+
+    model_dir = local / "artifacts" / "models"
+
+    if not (model_dir / "weights.npz").is_file():
+        raise FileNotFoundError("Champion model files missing")
+
+    (dest / "src").mkdir(parents=True, exist_ok=True)
+
+    shutil.copytree(
+        model_dir,
+        dest / "models",
+        dirs_exist_ok=True
+    )
+
+    for f in SERVE_SRC:
+        shutil.copy(
+            Path("src") / f,
+            dest / "src" / f
+        )
+
+    shutil.copytree(
+        "app",
+        dest / "app",
+        dirs_exist_ok=True,
+        ignore=shutil.ignore_patterns("__pycache__")
+    )
+
+    for f in ["Dockerfile", "requirements-serve.txt"]:
+        shutil.copy(f, dest / f)
+
+    print("Champion model staged successfully")
+    print("Deployment folder:", dest)
+
+    return dest

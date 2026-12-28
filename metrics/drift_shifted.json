@@ -1,0 +1,13 @@
+{
+  "source": "SciPy",
+  "n_reference": 4257,
+  "n_current": 150,
+  "p_values": {
+    "text_length": 3.4339862127050486e-42,
+    "word_count": 3.088389986202853e-41,
+    "confidence": 5.821303428586518e-10,
+    "queue": 2.858986997910834e-21
+  },
+  "drift_count": 4,
+  "alert": true
+}

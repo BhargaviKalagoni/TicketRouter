@@ -1,0 +1,32 @@
+[
+  [
+    "Billing and Payments",
+    "Payment issue",
+    "My credit card was charged twice for my subscription."
+  ],
+  [
+    "Customer Service",
+    "Customer enquiry",
+    "I would like to update my personal account information."
+  ],
+  [
+    "IT Support",
+    "Password reset",
+    "I cannot login to my office email account."
+  ],
+  [
+    "Product Support",
+    "Product features",
+    "How do I use the new features of your product?"
+  ],
+  [
+    "Returns and Exchanges",
+    "Return request",
+    "I received a damaged product and want to return it."
+  ],
+  [
+    "Technical Support",
+    "Application error",
+    "The application keeps crashing whenever I open it."
+  ]
+]
