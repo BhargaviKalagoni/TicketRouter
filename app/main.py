@@ -29,6 +29,10 @@ app = FastAPI(
 predictor = Predictor(MODEL_DIR)
 
 
+def served_run_id():
+    return predictor.config.get("local_run_id") or predictor.config["mlflow_run_id"]
+
+
 class Ticket(BaseModel):
     model_config = ConfigDict(str_strip_whitespace=True)
 
@@ -48,7 +52,7 @@ class Prediction(BaseModel):
 def health():
     return {
         "status": "ok",
-        "model_run_id": predictor.config["mlflow_run_id"],
+        "model_run_id": served_run_id(),
         "queues": len(predictor.labels)
     }
 
@@ -85,7 +89,7 @@ def predict(ticket: Ticket):
     return {
         **result,
         "latency_ms": latency,
-        "model_run_id": predictor.config["mlflow_run_id"]
+        "model_run_id": served_run_id()
     }
 
 

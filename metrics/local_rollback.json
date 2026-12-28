@@ -1,0 +1,122 @@
+{
+  "scope": "Temporary local FastAPI processes. MLflow registry unchanged.",
+  "training": "One epoch, frozen embeddings, SGD on classifier, batch 32, lr 0.001, seed 42",
+  "train": 17026,
+  "test": 4257,
+  "baseline": 0.5593140709419779,
+  "gate": {
+    "min_accuracy": 0.59,
+    "max_gap_to_baseline": 0.03
+  },
+  "original": {
+    "accuracy": 0.5926708949964764,
+    "macro_f1": 0.5793941372093853,
+    "passed": true
+  },
+  "candidate": {
+    "accuracy": 0.5914963589382194,
+    "macro_f1": 0.5779957630072187,
+    "passed": true
+  },
+  "classifier_sha256": {
+    "original": "36b2de26f8abe943927e146c9fff71e2ed0192f0ae08ad827dd3aecd4abcf1a4",
+    "candidate": "b182e1a7ead76e4409fdedd777ed0576e00b62aa3b59c2ce8d1d8020d2f06b56"
+  },
+  "changed_top1": 41,
+  "phases": [
+    {
+      "model_run_id": "5e39e7f8f25947f68006cef75a48dcb4",
+      "health": 200,
+      "predict": 200,
+      "sample_results": [
+        [
+          "Billing and Payments",
+          1.0
+        ],
+        [
+          "Billing and Payments",
+          0.9718
+        ],
+        [
+          "Billing and Payments",
+          0.3666
+        ],
+        [
+          "Product Support",
+          0.641
+        ],
+        [
+          "Returns and Exchanges",
+          1.0
+        ],
+        [
+          "Product Support",
+          0.7157
+        ]
+      ]
+    },
+    {
+      "model_run_id": "local-e4a782707988408e80e0f8a925875e00",
+      "health": 200,
+      "predict": 200,
+      "sample_results": [
+        [
+          "Billing and Payments",
+          1.0
+        ],
+        [
+          "Billing and Payments",
+          0.9718
+        ],
+        [
+          "Billing and Payments",
+          0.3697
+        ],
+        [
+          "Product Support",
+          0.6544
+        ],
+        [
+          "Returns and Exchanges",
+          1.0
+        ],
+        [
+          "Product Support",
+          0.7305
+        ]
+      ]
+    },
+    {
+      "model_run_id": "5e39e7f8f25947f68006cef75a48dcb4",
+      "health": 200,
+      "predict": 200,
+      "sample_results": [
+        [
+          "Billing and Payments",
+          1.0
+        ],
+        [
+          "Billing and Payments",
+          0.9718
+        ],
+        [
+          "Billing and Payments",
+          0.3666
+        ],
+        [
+          "Product Support",
+          0.641
+        ],
+        [
+          "Returns and Exchanges",
+          1.0
+        ],
+        [
+          "Product Support",
+          0.7157
+        ]
+      ]
+    }
+  ],
+  "restored": true
+}

@@ -1,0 +1,38 @@
+[
+  {
+    "expected": "Billing and Payments",
+    "predicted": "Billing and Payments",
+    "confidence": 1.0,
+    "correct": true
+  },
+  {
+    "expected": "Customer Service",
+    "predicted": "Billing and Payments",
+    "confidence": 0.9718,
+    "correct": false
+  },
+  {
+    "expected": "IT Support",
+    "predicted": "Billing and Payments",
+    "confidence": 0.3666,
+    "correct": false
+  },
+  {
+    "expected": "Product Support",
+    "predicted": "Product Support",
+    "confidence": 0.641,
+    "correct": true
+  },
+  {
+    "expected": "Returns and Exchanges",
+    "predicted": "Returns and Exchanges",
+    "confidence": 1.0,
+    "correct": true
+  },
+  {
+    "expected": "Technical Support",
+    "predicted": "Product Support",
+    "confidence": 0.7157,
+    "correct": false
+  }
+]

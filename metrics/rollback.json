@@ -1,0 +1,30 @@
+{
+  "mode": "MLflow database in memory",
+  "checks": [
+    {
+      "status": "ok",
+      "model_run_id": "5e39e7f8f25947f68006cef75a48dcb4",
+      "queues": 6,
+      "model_version": 2,
+      "queue": "Billing and Payments",
+      "seconds": 4.14
+    },
+    {
+      "status": "ok",
+      "model_run_id": "5e39e7f8f25947f68006cef75a48dcb4",
+      "queues": 6,
+      "model_version": 1,
+      "queue": "Billing and Payments",
+      "seconds": 4.22
+    },
+    {
+      "status": "ok",
+      "model_run_id": "5e39e7f8f25947f68006cef75a48dcb4",
+      "queues": 6,
+      "model_version": 2,
+      "queue": "Billing and Payments",
+      "seconds": 3.72
+    }
+  ],
+  "different_run": false
+}
