@@ -1,0 +1,15 @@
+
+services:
+  - type: web
+    name: ticketrouter-fullstack
+    runtime: docker
+    plan: free
+    branch: fullstack-deploy
+    healthCheckPath: /health
+
+    envVars:
+      - key: MANAGER_API_KEY
+        sync: false
+
+      - key: TICKETROUTER_DB_PATH
+        value: /app/data/tickets.db
