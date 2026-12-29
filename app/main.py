@@ -93,7 +93,7 @@ def predict(ticket: Ticket):
     }
 
 
-@app.get("/", response_class=HTMLResponse)
+@app.get("/legacy", response_class=HTMLResponse)
 def home():
     return r"""
 <!DOCTYPE html>
@@ -277,3 +277,60 @@ form.addEventListener("submit", async function(event) {
 </body>
 </html>
 """
+
+
+# Full-stack ticket management
+from app.database import init_db
+from app.tickets import configure_routes
+
+init_db()
+
+app.include_router(
+    configure_routes(predictor, served_run_id())
+)
+
+
+from app.dashboard import router as dashboard_router
+
+app.include_router(dashboard_router)
+
+
+from app.ticket_management import router as management_router
+
+app.include_router(management_router)
+
+
+# React frontend integration
+
+from fastapi.staticfiles import StaticFiles
+from fastapi.responses import FileResponse
+from fastapi import HTTPException
+
+FRONTEND_DIST = (
+    Path(__file__).resolve().parents[1]
+    / "frontend"
+    / "dist"
+)
+
+if FRONTEND_DIST.is_dir():
+
+    app.mount(
+        "/assets",
+        StaticFiles(directory=FRONTEND_DIST / "assets"),
+        name="frontend-assets"
+    )
+
+@app.get("/", include_in_schema=False)
+@app.get("/dashboard", include_in_schema=False)
+@app.get("/tickets", include_in_schema=False)
+def react_frontend():
+
+    index_file = FRONTEND_DIST / "index.html"
+
+    if not index_file.is_file():
+        raise HTTPException(
+            status_code=503,
+            detail="Frontend build unavailable"
+        )
+
+    return FileResponse(index_file)

@@ -1,3 +1,17 @@
+
+FROM node:22-slim AS frontend-build
+
+WORKDIR /frontend
+
+COPY frontend/package.json frontend/package-lock.json ./
+
+RUN npm ci
+
+COPY frontend/ ./
+
+RUN npm run build
+
+
 FROM python:3.12-slim
 
 WORKDIR /app
@@ -15,8 +29,10 @@ COPY app/ app/
 
 COPY models/ models/
 
+COPY --from=frontend-build /frontend/dist /app/frontend/dist
+
 RUN useradd -m -u 1000 user && \
-    mkdir -p logs && \
+    mkdir -p logs data && \
     chown -R user /app
 
 USER user
